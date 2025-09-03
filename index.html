@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakathon - Responsive Design</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="parent">
+        <header class="container">
+            <div class="logo">
+                <h1 class="head">Digian</h1>
+            </div>
+
+            <!-- Mobile menu button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav class="nav" id="navigation">
+                <div class="language-switcher">
+                    <a href="index-en.html" class="lang-link">English</a>
+                </div>
+                <a href="#" class="nav-link">الرئيسية</a>
+                <a href="#" class="nav-link">حولنا</a>
+                <a href="#" class="nav-link">الخدمات</a>
+                <a href="#" class="nav-link">اتصل بنا</a>
+            </nav>
+        </header>
+        
+        <main class="main-content">
+            <article class="articalParent">
+                <section class="image-section">
+                    <div class="image-container">
+                        <img src="logo.jpg" alt="صورة المشروع" class="responsive-image">
+                    </div>
+                </section>
+                
+                <section class="content-section">
+                    <div class="text-content">
+                        <h1 class="main-title">علي الصلوي</h1>
+                        <p class="description">
+                            هذا النص هو مثال لنص يمكن أن يستبدل في نفس المساحة، لقد تم توليد هذا النص من مولد النص العربى، حيث يمكنك أن تولد مثل هذا النص أو العديد من النصوص الأخرى إضافة إلى زيادة عدد الحروف التى يولدها التطبيق.
+                        </p>
+                        <a href="#" class="contactUs">تواصل معنا</a>
+                    </div>
+                </section>
+            </article>
+        </main>
+        
+        <footer class="footer">
+            <div class="footer-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+        const navigation = document.getElementById("navigation");
+
+        mobileMenuBtn.addEventListener("click", function() {
+            navigation.classList.toggle("active");
+            const icon = this.querySelector("i");
+            if (navigation.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+            } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            }
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll(".nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                navigation.classList.remove("active");
+                const icon = mobileMenuBtn.querySelector("i");
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            });
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener("click", function(event) {
+            if (!navigation.contains(event.target) && !mobileMenuBtn.contains(event.target)) {
+                navigation.classList.remove("active");
+                const icon = mobileMenuBtn.querySelector("i");
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+            }
+        });
+    </script>
+</body>
+</html>
+
